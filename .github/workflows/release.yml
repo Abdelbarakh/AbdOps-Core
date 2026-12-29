@@ -1,0 +1,20 @@
+name: Alpha preview release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -v
+      - run: |
+          if ! gh release view v0.1.0-alpha.1 >/dev/null 2>&1; then
+            gh release create v0.1.0-alpha.1 --target "$GITHUB_SHA" --prerelease --title "AbdOps Core v0.1.0-alpha.1" --notes-file CHANGELOG.md
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
