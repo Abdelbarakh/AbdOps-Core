@@ -82,3 +82,15 @@ Commission live integrations with authorized credentials, evaluate source releva
 ## Application evidence
 
 [Reproducible fictional offline digest](EXAMPLE_DIGEST.md). No public application screenshot is available in this repository; a logo is not presented as an application screenshot, and the private bot is not shown.
+
+
+## Portfolio QA snapshot — 29 December 2026
+
+Reviewed commit [`0e22d42842fa`](https://github.com/Abdelbarakh/AbdOps-Core/commit/0e22d42842fa8554079942db5253e9fab42092b2). These are observed workflow outcomes for that commit, not a guarantee of current or production reliability.
+
+- [Deploy project documentation](https://github.com/Abdelbarakh/AbdOps-Core/actions/runs/52546200029): **success**.
+- [Engineering quality](https://github.com/Abdelbarakh/AbdOps-Core/actions/runs/52546199988): **success**.
+
+Successful CI is evidence of the exercises actually covered by those jobs, not proof of production readiness.
+
+[Portfolio case study](https://abdelbarakh.github.io/case-studies/abdops-core/) · [Engineering checks](ENGINEERING.md) · [Current Actions](https://github.com/Abdelbarakh/AbdOps-Core/actions)

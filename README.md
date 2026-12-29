@@ -218,3 +218,8 @@ The quality workflow runs on Python 3.10 and 3.12. **43 offline tests passed** i
 [Public prereleases and source archives](https://github.com/Abdelbarakh/AbdOps-Core/releases) · [Latest release notes](docs/RELEASE_021.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
 
 MIT — © 2026 Zellij Studio. See [LICENSE](LICENSE).
+
+
+## Portfolio review
+
+[Portfolio case study](https://abdelbarakh.github.io/case-studies/abdops-core/) · [QA snapshot and limitations](docs/CASE_STUDY.md#portfolio-qa-snapshot--29-december-2026) · [Current CI and deployments](https://github.com/Abdelbarakh/AbdOps-Core/actions)
