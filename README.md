@@ -18,6 +18,8 @@
 **English** · [العربية](docs/README_ar.md) · [Deutsch](docs/README_de.md) · [Français](docs/README_fr.md) · [हिन्दी](docs/README_hi.md) · [Español](docs/README_es.md) · [Português (Brasil)](docs/README_pt-BR.md) · [简体中文](docs/README_zh-CN.md) · [日本語](docs/README_ja.md) · [한국어](docs/README_ko.md)
 <!-- /zellij-language-nav -->
 
+**Case study:** [Engineering case study](docs/CASE_STUDY.md) · [Portfolio overview](https://abdelbarakh.github.io/case-studies/abdops-core/)
+
 A Telegram-first research intelligence agent for developers, researchers and AI engineers. AbdOps Core collects technical source metadata, identifies emerging techniques, compares observed attention over time, and prepares source-linked briefings and priority alerts. The public edition is self-hosted: GitHub Actions executes the Python pipeline; the website is a project guide, not a hosted bot. The existing private AbdOps instance is separate.
 
 **Zellij Studio · [Project website](https://abdelbarakh.github.io/AbdOps-Core/) · [Share feedback](https://github.com/Abdelbarakh/AbdOps-Core/issues)**
