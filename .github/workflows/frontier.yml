@@ -1,0 +1,72 @@
+name: AbdOps Telegram Frontier
+on:
+  schedule:
+    - cron: '17 7 * * *'
+    - cron: '13 10,14,18 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [digest, alert]
+        default: digest
+      live:
+        description: Collect real public sources and use Codex API (costs may apply)
+        type: boolean
+        default: false
+      send:
+        description: Deliver to your configured Telegram bot (requires live)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: abdops-private-state
+  cancel-in-progress: false
+jobs:
+  radar:
+    if: github.event_name == 'workflow_dispatch' || vars.ABDOPS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Offline preview
+        if: github.event_name == 'workflow_dispatch' && !inputs.live
+        run: python -m src.agent --mode "${{ inputs.mode }}"
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'schedule' || inputs.live
+        with:
+          node-version: '22'
+      - name: Install public research tools
+        if: github.event_name == 'schedule' || inputs.live
+        run: |
+          pip install 'mcp>=1.12,<2' 'uv>=0.8,<1'
+          npm install -g @openai/codex
+      - name: Live research and optional delivery
+        if: github.event_name == 'schedule' || inputs.live
+        env:
+          CODEX_API_KEY: ${{ secrets.CODEX_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ABDOPS_STATE_REPO: ${{ vars.ABDOPS_STATE_REPO }}
+          ABDOPS_STATE_TOKEN: ${{ secrets.ABDOPS_STATE_TOKEN }}
+          ABDOPS_LANGUAGE: ${{ vars.ABDOPS_LANGUAGE || 'English' }}
+          ABDOPS_CODEX_MODEL: ${{ vars.ABDOPS_CODEX_MODEL }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          MODE: ${{ inputs.mode }}
+          SEND: ${{ inputs.send }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" == schedule ]]; then
+            if [[ "$SCHEDULE" == '17 7 * * *' ]]; then MODE=digest; else MODE=alert; fi
+            SEND=true
+          fi
+          args=(--live --codex --mode "$MODE")
+          if [[ "$SEND" == true ]]; then args+=(--send); fi
+          python -m src.agent "${args[@]}"

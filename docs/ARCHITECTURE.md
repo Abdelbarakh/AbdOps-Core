@@ -1,19 +1,29 @@
-# Architecture — AbdOps Core
+# AbdOps Core — Telegram-first architecture
 
 ```mermaid
-flowchart LR
- A[Explicit public Atom collection] --> B[Validated records]
- J[Local JSON] --> B
- B --> C[Deduplicate HTTPS URLs]
- C --> D[Deterministic keyword classifier]
- D --> E[7-day / 14-day comparison]
- E --> F[CLI digest]
- E --> G[Browser workbench]
- G --> H[Human review / export]
+flowchart TD
+ A[GitHub Actions schedule / manual] --> B[Python orchestration]
+ C[arXiv MCP search] --> B
+ D[Official public release / engineering feeds] --> B
+ B --> E[Normalize, deduplicate, rank]
+ F[(Private first-seen / sent state)] <--> E
+ E --> G[Evidence cues and trend windows]
+ E --> H[Codex CLI / API structured notes]
+ G --> I[Daily digest / important alert]
+ H --> I
+ I --> J[Telegram Bot API]
+ J --> K[Successful delivery state update]
+ K --> F
+ L[GitHub Pages: public setup guide] -. documents .-> B
 ```
 
-Python modules: feeds.py (fixed two-source Atom adapter, byte limit, timeout, no redirects), core.py (validation, deduplication, classification, comparison), __main__.py (CLI). Browser engine independently implements the same basic rules; canonical URL handling can differ slightly across Python and browser parsers.
+- `src/agent.py`: collection, ranking, digest construction, Telegram delivery, state orchestration.
+- `src/integrations.py`: RSS/Atom, arXiv MCP stdio search, isolated Codex API-backed structured output.
+- `src/signals.py`, `src/trends.py`, `src/verification.py`, `src/alerts.py`: original technical intelligence logic adapted for public use.
+- `src/state.py`: local state or individually authorized private GitHub repository. Public source repository never stores personal monitoring state.
+- `config.example.json`: generic technology topics and delivery limits, not personal preferences.
+- `.github/workflows/frontier.yml`: daily digest, alerts, dry-run controls and opt-in production.
 
-The comparison uses inclusive date windows: as-of minus six days through as-of; baseline as-of minus twenty through minus seven. Baseline count / 2 is the weekly comparator. Sources are user-supplied labels, not independent families verified by the engine. A keyword signal is not a credibility score. Items outside both windows are excluded.
+Trust boundary: source metadata is untrusted. MCP search runs a pinned public package with a limited environment; Codex uses structured schema, no Telegram or storage secrets, read-only isolated working directory. Links originate from source metadata, not Codex. Source words are not validated scientific claims. API calls can incur charges.
 
-Trust boundary: remote Atom is untrusted metadata; no HTML execution, no credentialed URLs, no arbitrary feed endpoints. Browser imports stay local and use textContent. External links open only on explicit click. The public demo does not represent live monitoring. The website has no analytics.
+The arXiv connector is called by the Python MCP client and feeds Codex, not by Codex directly. The backend runs on GitHub Actions; the website is documentation only.

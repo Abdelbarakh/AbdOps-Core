@@ -16,11 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - run: python -m unittest discover -s tests -v
-      - run: python -m compileall -q abdops
-      - run: node --check web/app.js
-      - run: python -m abdops --input web/demo.json --as-of 2026-12-29 --format digest
+      - run: python -m compileall -q src tests
+      - run: python -m src.agent --language Darija
       - run: test -z "$(git ls-files | grep -E '(^|/)(\.env($|\.)|private/|data/)' || true)"

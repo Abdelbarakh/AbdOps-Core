@@ -2,16 +2,16 @@
 
 # AbdOps Core
 
-**Radar technologique IA orienté preuves**
+**Agent de veille scientifique et technique sur Telegram**
 
 [English](../README.md) · [العربية](README_ar.md) · [Deutsch](README_de.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · [한국어](README_ko.md)
 
-Analyse les métadonnées publiques par mots-clés, déduplique les liens et compare sept jours aux quatorze jours précédents. Interface avec recherche, filtres, import JSON local et export de synthèse. Les données de démonstration sont fictives ; les indices ne vérifient pas les affirmations. Alpha sans notifications ni données privées.
+Collecte des articles via arXiv MCP et des publications techniques publiques, analyse les extraits avec l’API Codex et envoie un résumé quotidien ainsi que des alertes limitées sur Telegram. Liens originaux, indices d’évaluation, expériences et comparaison de deux fenêtres de sept jours. Historique privé séparé. GitHub Actions est activé uniquement après configuration des secrets. Le site sert de documentation.
 
-[Web app](https://abdelbarakh.github.io/AbdOps-Core/) · [Architecture](ARCHITECTURE.md) · [Zellij Studio](https://abdelbarakh.github.io/)
+[Setup](../README.md#setup) · [Architecture](ARCHITECTURE.md) · [Project website](https://abdelbarakh.github.io/AbdOps-Core/)
 
 ```bash
-python -m abdops --input web/demo.json --as-of 2026-12-29 --format digest
+python -m src.agent --language English
 ```
 
-MIT · Python 3.10+ · v0.1.0-alpha.1
+MIT · Python · Telegram · Codex · arXiv MCP · v0.2.0-alpha.1

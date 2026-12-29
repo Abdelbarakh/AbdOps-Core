@@ -1,0 +1,5 @@
+{
+  "profile":{"timezone":"UTC","topics":{"agent runtime":15,"agent orchestration":15,"agents sdk":15,"mcp":14,"model context protocol":14,"context engineering":16,"agent memory":15,"long-term memory":15,"agent evaluation":15,"agent security":15,"world model":15,"coding agent":15,"tool calling":12,"benchmark":5,"langgraph":12,"prompt injection":12,"reasoning agent":12}},
+  "digest":{"no_jobs":true,"max_items":6,"max_age_days":10,"min_score":12},
+  "alerts":{"enabled":true,"min_score":25,"max_published_age_hours":36,"max_per_run":1,"max_per_day":2,"min_hours_between":4}
+}

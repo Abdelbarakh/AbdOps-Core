@@ -2,16 +2,16 @@
 
 # AbdOps Core
 
-**Evidenzorientierter KI-Technologieradar**
+**Telegram-basierter KI-Forschungsagent**
 
 [English](../README.md) · [العربية](README_ar.md) · [Deutsch](README_de.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · [한국어](README_ko.md)
 
-Analysiert öffentliche Quellenmetadaten mit transparenten Schlüsselwörtern, entfernt doppelte Links und vergleicht sieben Tage mit den vorherigen vierzehn Tagen. Die Weboberfläche bietet Suche, Filter, lokalen JSON-Import und Digest-Export. Demodaten sind fiktiv; Bewertungshinweise sind kein Nachweis. Alpha ohne Benachrichtigungsversand oder private Daten.
+Sammelt Forschungsarbeiten über arXiv MCP und öffentliche Software-Releases, analysiert Metadaten mit der Codex API und versendet tägliche Telegram-Digests sowie begrenzte Warnungen. Enthält Quellenlinks, Bewertungshinweise, Experimente und Vergleiche zweier Siebentagesfenster. Private Verlaufsdaten werden getrennt gespeichert. GitHub Actions werden erst nach Einrichtung eigener Schlüssel aktiviert. Die Website dient der Dokumentation.
 
-[Web app](https://abdelbarakh.github.io/AbdOps-Core/) · [Architecture](ARCHITECTURE.md) · [Zellij Studio](https://abdelbarakh.github.io/)
+[Setup](../README.md#setup) · [Architecture](ARCHITECTURE.md) · [Project website](https://abdelbarakh.github.io/AbdOps-Core/)
 
 ```bash
-python -m abdops --input web/demo.json --as-of 2026-12-29 --format digest
+python -m src.agent --language English
 ```
 
-MIT · Python 3.10+ · v0.1.0-alpha.1
+MIT · Python · Telegram · Codex · arXiv MCP · v0.2.0-alpha.1

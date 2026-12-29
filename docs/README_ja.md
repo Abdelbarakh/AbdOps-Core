@@ -2,16 +2,16 @@
 
 # AbdOps Core
 
-**エビデンス重視のAI技術レーダー**
+**Telegram向けAI技術研究エージェント**
 
 [English](../README.md) · [العربية](README_ar.md) · [Deutsch](README_de.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · [한국어](README_ko.md)
 
-公開ソースのメタデータをキーワードで分類し、重複リンクを除去して直近7日間とその前の14日間を比較します。検索、フィルター、ローカルJSON読込、ダイジェスト出力に対応します。デモデータは架空で、評価の手掛かりは主張の検証ではありません。アルファ版に通知送信や個人データは含まれません。
+arXiv MCPと公開リリースから情報を収集し、Codex APIで分析し、Telegramに日次ダイジェストと制限付きアラートを配信します。原典リンク、評価の手掛かり、実験案、二つの7日間の比較を提供します。履歴は非公開で保存し、独自の秘密情報を設定してからGitHub Actionsを有効にします。ウェブサイトはドキュメントです。
 
-[Web app](https://abdelbarakh.github.io/AbdOps-Core/) · [Architecture](ARCHITECTURE.md) · [Zellij Studio](https://abdelbarakh.github.io/)
+[Setup](../README.md#setup) · [Architecture](ARCHITECTURE.md) · [Project website](https://abdelbarakh.github.io/AbdOps-Core/)
 
 ```bash
-python -m abdops --input web/demo.json --as-of 2026-12-29 --format digest
+python -m src.agent --language English
 ```
 
-MIT · Python 3.10+ · v0.1.0-alpha.1
+MIT · Python · Telegram · Codex · arXiv MCP · v0.2.0-alpha.1

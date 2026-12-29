@@ -7,3 +7,5 @@ __pycache__/
 dist/
 private/
 data/
+.abdops-state/
+.codex/

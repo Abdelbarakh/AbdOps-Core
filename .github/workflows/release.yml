@@ -13,8 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: python -m unittest discover -s tests -v
       - run: |
-          if ! gh release view v0.1.0-alpha.1 >/dev/null 2>&1; then
-            gh release create v0.1.0-alpha.1 --target "$GITHUB_SHA" --prerelease --title "AbdOps Core v0.1.0-alpha.1" --notes-file CHANGELOG.md
+          if ! gh release view v0.2.0-alpha.1 >/dev/null 2>&1; then
+            gh release create v0.2.0-alpha.1 --target "$GITHUB_SHA" --prerelease --title "AbdOps Core v0.2.0-alpha.1" --notes-file docs/RELEASE_020.md
           fi
         env:
           GH_TOKEN: ${{ github.token }}

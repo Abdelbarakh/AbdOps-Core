@@ -1,10 +1,3 @@
 # Contributing
 
-Open an issue describing the problem, reproduction and expected behavior. Use fictional fixtures; never commit personal feeds, tokens, or delivery history.
-
-Run:
-```sh
-python -m unittest discover -s tests -v
-node --check web/app.js
-```
-Document changes to data semantics and limits. Submit a pull request with tests. Contributions are under the MIT license.
+Use fictional fixtures. Never submit private feeds, tokens, chat IDs, delivery history or screenshots. Run `python -m unittest discover -s tests -v` and `python -m compileall -q src tests` before opening a PR. Document effects on source provenance, delivery and state. Contributions are licensed MIT.
