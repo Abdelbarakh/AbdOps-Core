@@ -4,7 +4,7 @@
 
 **Agente de pesquisa tecnológica para Telegram**
 
-[English](../README.md) · [العربية](README_ar.md) · [Deutsch](README_de.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · [Português](README_pt-BR.md) · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · [한국어](README_ko.md)
+[English](../README.md) · [العربية](README_ar.md) · [Deutsch](README_de.md) · [Français](README_fr.md) · [हिन्दी](README_hi.md) · [Español](README_es.md) · **Português (Brasil)** · [简体中文](README_zh-CN.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md)
 
 Coleta artigos via arXiv MCP e versões públicas, analisa trechos com a API Codex e envia resumos diários e alertas limitados no Telegram. Inclui links originais, indícios de avaliação, experimentos e duas janelas de sete dias. O histórico é privado. Ative GitHub Actions somente após configurar seus segredos. O site é documentação.
 
