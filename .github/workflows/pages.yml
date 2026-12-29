@@ -1,4 +1,4 @@
-name: Deploy workbench
+name: Deploy project documentation
 on:
   push:
     branches: [main]

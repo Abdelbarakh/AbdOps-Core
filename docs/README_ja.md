@@ -8,10 +8,12 @@
 
 arXiv MCPと公開リリースから情報を収集し、Codex APIで分析し、Telegramに日次ダイジェストと制限付きアラートを配信します。原典リンク、評価の手掛かり、実験案、二つの7日間の比較を提供します。履歴は非公開で保存し、独自の秘密情報を設定してからGitHub Actionsを有効にします。ウェブサイトはドキュメントです。
 
+Codex は任意です。標準パイプラインはモデル API キーを必要としません。ボットのメッセージは英語です。
+
 [Setup](../README.md#setup) · [Architecture](ARCHITECTURE.md) · [Project website](https://abdelbarakh.github.io/AbdOps-Core/)
 
 ```bash
-python -m src.agent --language English
+python -m src.agent
 ```
 
-MIT · Python · Telegram · Codex · arXiv MCP · v0.2.0-alpha.1
+MIT · Python · Telegram · Codex · arXiv MCP · v0.2.1-alpha.1

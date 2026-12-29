@@ -8,7 +8,7 @@ flowchart TD
  B --> E[Normalize, deduplicate, rank]
  F[(Private first-seen / sent state)] <--> E
  E --> G[Evidence cues and trend windows]
- E --> H[Codex CLI / API structured notes]
+ E -. optional .-> H[Codex CLI / API structured notes]
  G --> I[Daily digest / important alert]
  H --> I
  I --> J[Telegram Bot API]
@@ -26,4 +26,4 @@ flowchart TD
 
 Trust boundary: source metadata is untrusted. MCP search runs a pinned public package with a limited environment; Codex uses structured schema, no Telegram or storage secrets, read-only isolated working directory. Links originate from source metadata, not Codex. Source words are not validated scientific claims. API calls can incur charges.
 
-The arXiv connector is called by the Python MCP client and feeds Codex, not by Codex directly. The backend runs on GitHub Actions; the website is documentation only.
+The arXiv connector is called by the Python MCP client. The default English digest uses deterministic topic-specific explanations and experiments. Codex/API enrichment is optional; the bot works without a model API key. The backend runs on GitHub Actions; the website is documentation only.

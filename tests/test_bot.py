@@ -46,3 +46,13 @@ class BotTests(unittest.TestCase):
     def test_notes_only_known_ids(self):
         raw=json.dumps({"items":[{"id":"unknown","why":"x","action":"y"},{"id":"a","why":"valid","action":"experiment"}]})
         self.assertEqual(list(parse_notes(raw,{"a"})),["a"])
+
+    def test_default_digest_is_english_without_model(self):
+        with tempfile.TemporaryDirectory() as d:
+            store=LocalState(Path(d)/"state.json")
+            with patch("src.agent.codex_notes") as model:
+                messages=run([fixture()],store,CONF,NOW)
+                model.assert_not_called()
+            self.assertTrue(messages)
+            self.assertFalse(any("\u0600"<=ch<="\u06ff" for ch in "".join(messages)))
+            self.assertIn("state machine"," ".join(messages))

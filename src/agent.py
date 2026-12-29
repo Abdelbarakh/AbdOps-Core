@@ -80,19 +80,20 @@ def collect(now):
     except Exception as e:LOG.warning("arXiv MCP unavailable (%s)",type(e).__name__)
     if not successes:raise RuntimeError("All sources failed")
     return list({x["id"]:x for x in rows}.values())
-def render_item(x,note,index,language):
-    why=note.get("why") or ("Review what changed in the method or interface and compare it with prior approaches." if language=="English" else "شوف شنو تبدل فالمنهج أو API وقارن مع القديم.")
-    action=note.get("action") or ("Design a 20-minute experiment with a baseline, failure modes and a metric." if language=="English" else "جرّب 20 دقيقة: رسم Architecture، Failure Modes و Evals.")
+def render_item(x,note,index):
+    matched=classify(x)
+    info=THEMES.get(matched[0],{}) if matched else {}
+    why=note.get("why") or info.get("why","Review the technical change and compare it with prior approaches.")
+    action=note.get("action") or info.get("experiment","Design an experiment with a baseline, failure modes and a metric.")
     esc=html.escape
     return (f"<b>{index}. {esc(x['title'])}</b>\n{esc(x['kind'])} · {esc(x['source'])} · {x['date'][:10]}\n"
             f"🔍 {esc(evidence_summary(x))}\n💡 {esc(why)}\n🧪 {esc(action)}\n<a href=\"{esc(x['url'],quote=True)}\">Original source</a>")
-def render_signals(signals,now,language):
+def render_signals(signals,now):
     lines=["🧠 <b>ABDOPS TECH FRONTIER | "+now.date().isoformat()+"</b>","🔭 Emerging AI techniques · research · systems","", "<b>EARLY TECH SIGNALS — observations, not confirmed trends</b>"]
     for s in signals[:2]:
         t=s["trend"]
         lines += ["",f"<b>{html.escape(s['name'])}</b>",f"📊 {s['mention_count']} mentions · {s['sources_count']} sources · {s['new_count']} first-seen · {s['status']}",f"📈 {t['status']} (7d: {t['recent_first_seen']} vs prior 7d: {t['previous_first_seen']})"]
-        if language!="English":lines += ["💡 "+html.escape(s["why"]),"🧪 "+html.escape(s["experiment"])]
-        else:lines += ["🧪 Compare one method against a baseline and measure reliability."]
+        lines += ["💡 "+html.escape(s["why"]),"🧪 "+html.escape(s["experiment"])]
         for e in s["evidence"][:2]: lines.append(f'<a href="{html.escape(e["url"],quote=True)}">{html.escape(e["source"])} — {html.escape(e["title"][:75])}</a>')
     lines+=["","⚠️ Observed attention is not independent confirmation or a proven breakthrough."]
     return "\n".join(lines)
@@ -108,12 +109,12 @@ def telegram_send(message):
 def remember(state,x,now):
     stamp=now.isoformat()
     state["items"].setdefault(x["id"],{"first_seen":stamp}).update({"last_seen":stamp,"sent_at":stamp,"url":x["url"],"title":x["title"],"kind":x["kind"]})
-def run(rows,store,conf,now,mode="digest",send=False,use_codex=False,language="English"):
+def run(rows,store,conf,now,mode="digest",send=False,use_codex=False):
     state=store.load()
     if mode=="alert":
         selected=select_alerts(rows,state,conf,now,score)
-        notes=codex_notes(selected,language) if use_codex else {}
-        messages=["🚨 <b>ABDOPS — TECH UPDATE</b>\nHigh-priority new item; not a verified breakthrough.\n\n"+render_item(x,notes.get(x["id"],{}),i,language) for i,x in enumerate(selected,1)]
+        notes=codex_notes(selected) if use_codex else {}
+        messages=["🚨 <b>ABDOPS — TECH UPDATE</b>\nHigh-priority new item; not a verified breakthrough.\n\n"+render_item(x,notes.get(x["id"],{}),i) for i,x in enumerate(selected,1)]
         pairs=list(zip(selected,messages))
         if not send:return [m for _,m in pairs]
         for x,m in pairs:
@@ -124,9 +125,9 @@ def run(rows,store,conf,now,mode="digest",send=False,use_codex=False,language="E
     chosen=choose(rows,state,conf,now)
     signals=[s for s in detect_signals(rows,state,now) if s["new_count"]>0]
     for s in signals:s["trend"]=evaluate_trend(s["theme"],state,now)
-    notes=codex_notes(chosen,language) if use_codex else {}
-    header=render_signals(signals,now,language) if chosen or signals else ""
-    messages=([header] if header else [])+[render_item(x,notes.get(x["id"],{}),i,language) for i,x in enumerate(chosen,1)]
+    notes=codex_notes(chosen) if use_codex else {}
+    header=render_signals(signals,now) if chosen or signals else ""
+    messages=([header] if header else [])+[render_item(x,notes.get(x["id"],{}),i) for i,x in enumerate(chosen,1)]
     if not send:return messages
     if header:telegram_send(header)
     for x,m in zip(chosen,messages[1:]):
@@ -141,9 +142,9 @@ def main():
     parser.add_argument("--codex",action="store_true",help="Use API-backed Codex analysis")
     parser.add_argument("--send",action="store_true",help="Explicitly deliver to configured Telegram chat")
     parser.add_argument("--state",default=".abdops-state/memory.json")
-    parser.add_argument("--language",choices=["English","Darija"],default=os.getenv("ABDOPS_LANGUAGE","English"))
     args=parser.parse_args()
     if args.send and not args.live:parser.error("--send requires --live; never send fixtures")
+    if args.codex and not args.live:parser.error("--codex requires --live; avoid API costs for fixtures")
     now=datetime.now(timezone.utc)
     conf=json.loads(Path("config.example.json").read_text())
     if args.live:rows=collect(now)
@@ -151,7 +152,7 @@ def main():
         now=datetime(2026,1,1,12,tzinfo=timezone.utc)
         rows=[item("Synthetic agent runtime and MCP evaluation","https://example.com/fixture","A fictional tool-calling benchmark","Synthetic fixture","release",now-timedelta(hours=2))]
     store=PrivateGitHubState(os.environ["ABDOPS_STATE_REPO"],os.environ.get("ABDOPS_STATE_TOKEN","")) if args.live and os.getenv("GITHUB_ACTIONS")=="true" and (args.send or os.getenv("ABDOPS_STATE_REPO") and os.getenv("ABDOPS_STATE_TOKEN")) else LocalState(args.state)
-    messages=run(rows,store,conf,now,args.mode,args.send,args.codex,args.language)
+    messages=run(rows,store,conf,now,args.mode,args.send,args.codex)
     if not args.send:
         print("\n\n".join(re.sub(r"<[^>]+>","",m) for m in messages) or "No qualifying new updates.")
     else:print(f"Telegram delivery completed: {len(messages)} messages; no content logged.")

@@ -104,10 +104,10 @@ def format_alerts(selected, now):
             f"<b>{title}</b>\n"
             f"📚 {escape(item.get('source',''))} · {escape(item.get('kind',''))} · {published}\n"
             f"🎯 {escape(info.get('label','Emerging AI'))}\n"
-            f"💡 {escape(info.get('why','شوف شنو تبدل وكيفاش خدام.'))}\n"
+            f"💡 {escape(info.get('why','Inspect what changed and how the method works.'))}\n"
             f"🔍 {escape(evidence_summary(item))}\n"
-            f"🧪 {escape(info.get('experiment','صمّم تجربة صغيرة وقارن Baseline.'))}\n"
+            f"🧪 {escape(info.get('experiment','Design a small experiment and compare against a baseline.'))}\n"
             f'<a href="{escape(item["url"], quote=True)}">Original source</a>\n'
-            "⚠️ مهم للتتبع ≠ مثبت علمياً."
+            "⚠️ Worth monitoring does not mean scientifically validated."
         )
     return messages

@@ -10,7 +10,11 @@ on:
         options: [digest, alert]
         default: digest
       live:
-        description: Collect real public sources and use Codex API (costs may apply)
+        description: Collect real public sources (no language-model API needed)
+        type: boolean
+        default: false
+      codex:
+        description: Optional API-backed enhancement (may incur costs)
         type: boolean
         default: false
       send:
@@ -39,14 +43,16 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && !inputs.live
         run: python -m src.agent --mode "${{ inputs.mode }}"
       - uses: actions/setup-node@v4
-        if: github.event_name == 'schedule' || inputs.live
+        if: (github.event_name == 'schedule' && vars.ABDOPS_CODEX_ENABLED == 'true') || (inputs.live && inputs.codex)
         with:
           node-version: '22'
       - name: Install public research tools
         if: github.event_name == 'schedule' || inputs.live
         run: |
           pip install 'mcp>=1.12,<2' 'uv>=0.8,<1'
-          npm install -g @openai/codex
+      - name: Install optional Codex CLI
+        if: (github.event_name == 'schedule' && vars.ABDOPS_CODEX_ENABLED == 'true') || (inputs.live && inputs.codex)
+        run: npm install -g @openai/codex
       - name: Live research and optional delivery
         if: github.event_name == 'schedule' || inputs.live
         env:
@@ -55,18 +61,21 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ABDOPS_STATE_REPO: ${{ vars.ABDOPS_STATE_REPO }}
           ABDOPS_STATE_TOKEN: ${{ secrets.ABDOPS_STATE_TOKEN }}
-          ABDOPS_LANGUAGE: ${{ vars.ABDOPS_LANGUAGE || 'English' }}
           ABDOPS_CODEX_MODEL: ${{ vars.ABDOPS_CODEX_MODEL }}
           EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
           MODE: ${{ inputs.mode }}
           SEND: ${{ inputs.send }}
+          USE_CODEX: ${{ inputs.codex }}
+          CODEX_ENABLED: ${{ vars.ABDOPS_CODEX_ENABLED }}
         run: |
           set -euo pipefail
           if [[ "$EVENT" == schedule ]]; then
             if [[ "$SCHEDULE" == '17 7 * * *' ]]; then MODE=digest; else MODE=alert; fi
             SEND=true
+            USE_CODEX=$CODEX_ENABLED
           fi
-          args=(--live --codex --mode "$MODE")
+          args=(--live --mode "$MODE")
+          if [[ "$USE_CODEX" == true ]]; then args+=(--codex); fi
           if [[ "$SEND" == true ]]; then args+=(--send); fi
           python -m src.agent "${args[@]}"

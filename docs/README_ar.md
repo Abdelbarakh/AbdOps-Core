@@ -8,10 +8,12 @@
 
 يجمع الوكيل الأوراق عبر arXiv MCP والإصدارات التقنية العامة، ويستخدم Codex API لتحليل المقتطفات. يرسل ملخصاً يومياً وتنبيهات محدودة عبر Telegram مع روابط أصلية وإشارات تقييم وتجارب مقترحة. تتم مقارنة نافذتين من سبعة أيام مع حفظ سجل المشاهدات والإرسال في مكان خاص. التشغيل المجدول عبر GitHub Actions اختياري بعد إعداد المفاتيح الخاصة. الموقع للتوثيق فقط.
 
+تحليل Codex اختياري؛ لا يحتاج التشغيل الافتراضي إلى مفتاح API لنموذج لغوي. رسائل الروبوت باللغة الإنجليزية.
+
 [Setup](../README.md#setup) · [Architecture](ARCHITECTURE.md) · [Project website](https://abdelbarakh.github.io/AbdOps-Core/)
 
 ```bash
-python -m src.agent --language English
+python -m src.agent
 ```
 
-MIT · Python · Telegram · Codex · arXiv MCP · v0.2.0-alpha.1
+MIT · Python · Telegram · Codex · arXiv MCP · v0.2.1-alpha.1

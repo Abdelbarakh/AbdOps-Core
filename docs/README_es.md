@@ -8,10 +8,12 @@
 
 Recopila artículos mediante arXiv MCP y actualizaciones públicas, analiza extractos con la API de Codex y envía resúmenes diarios y alertas limitadas por Telegram. Incluye enlaces originales, indicios de evaluación, experimentos y dos ventanas de siete días. El historial es privado. Activa GitHub Actions solo tras configurar tus secretos. La web es documentación.
 
+Codex es opcional; el flujo predeterminado no requiere una clave de API de modelo. Los mensajes del bot son en inglés.
+
 [Setup](../README.md#setup) · [Architecture](ARCHITECTURE.md) · [Project website](https://abdelbarakh.github.io/AbdOps-Core/)
 
 ```bash
-python -m src.agent --language English
+python -m src.agent
 ```
 
-MIT · Python · Telegram · Codex · arXiv MCP · v0.2.0-alpha.1
+MIT · Python · Telegram · Codex · arXiv MCP · v0.2.1-alpha.1
