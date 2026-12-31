@@ -24,6 +24,10 @@ A Telegram-first research intelligence agent for developers, researchers and AI 
 
 **Zellij Studio · [Project website](https://abdelbarakh.github.io/AbdOps-Core/) · [Share feedback](https://github.com/Abdelbarakh/AbdOps-Core/issues)**
 
+<!-- technical-navigation:start -->
+**Engineering & technical documentation:** [Engineering quality](docs/ENGINEERING.md) · [Architecture & data flow](docs/ARCHITECTURE.md) · [Inline workflow diagram](#architecture) · [Engineering case study](docs/CASE_STUDY.md) · [CI & build status](https://github.com/Abdelbarakh/AbdOps-Core/actions) · [Tests & verification](#engineering-quality)
+<!-- technical-navigation:end -->
+
 <!-- platform-access:start -->
 ## Downloads & quick install
 
