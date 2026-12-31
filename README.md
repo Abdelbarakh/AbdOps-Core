@@ -24,6 +24,20 @@ A Telegram-first research intelligence agent for developers, researchers and AI 
 
 **Zellij Studio · [Project website](https://abdelbarakh.github.io/AbdOps-Core/) · [Share feedback](https://github.com/Abdelbarakh/AbdOps-Core/issues)**
 
+<!-- platform-access:start -->
+## Downloads & quick install
+
+[![Windows: Source](docs/platform-badges/windows.svg)](#quick-start) [![Linux: Source](https://img.shields.io/badge/Linux-Source-555555?style=for-the-badge&logo=linux&logoColor=white)](#quick-start) [![macOS: Source](https://img.shields.io/badge/macOS-Source-555555?style=for-the-badge&logo=apple&logoColor=white)](#quick-start) [![CLI: Guide](https://img.shields.io/badge/CLI-Guide-555555?style=for-the-badge&logo=gnubash&logoColor=white)](#quick-start)
+
+- **Desktop:** [Run from source](#quick-start) with Python; Windows, Linux and macOS are source-based targets, not published native installers. Compatibility and test coverage vary by OS.
+- **Mobile:** no standalone Android/iOS application is linked.
+- **Terminal:** use the project’s documented [CLI commands](#quick-start).
+
+![Google Play: Not listed](https://img.shields.io/badge/Google%20Play-Not%20listed-666666?style=for-the-badge&logo=googleplay&logoColor=white) ![App Store: Not listed](https://img.shields.io/badge/App%20Store-Not%20listed-666666?style=for-the-badge&logo=appstore&logoColor=white)
+
+No verified store listing is linked. Store badges indicate availability status, not download buttons.
+<!-- platform-access:end -->
+
 ## What it does
 
 | Capability | Current implementation |
